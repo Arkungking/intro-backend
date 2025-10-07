@@ -1,25 +1,23 @@
-import http from "http";
+import express from "express";
 
 const PORT = 8000;
 
-const server = http.createServer((request, response) => {
-  if (request.url === "/api" && request.method === "GET") {
-    response.writeHead(200);
-    response.write("Welcome to My API");
-    response.end();
-  } else if (request.url === "/users" && request.method === "GET") {
-    const users = [
-        { id: 1, name: "budi"},
-        { id: 2, name: "siti"},
-        { id: 3, name: "joko"},
-    ];
+const app = express();
 
-    response.writeHead(200);
-    response.write(JSON.stringify(users));
-    response.end();
-  }
+app.get("/api", (req, res) => {
+  res.status(200).send("Welcome to My API");
 });
 
-server.listen(PORT, () => {
+app.get("/users", (req, res) => {
+  const users = [
+    { id: 1, name: "budi" },
+    { id: 2, name: "siti" },
+    { id: 3, name: "joko" },
+  ];
+
+  res.status(200).send(users);
+});
+
+app.listen(PORT, () => {
   console.log(`Server running on port: ${PORT}`);
 });
