@@ -1,0 +1,7 @@
+{
+  "users": [
+    { "id": 1, "name": "budi" },
+    { "id": 2, "name": "siti" },
+    { "id": 3, "name": "joko" }
+  ]
+}

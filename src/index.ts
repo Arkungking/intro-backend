@@ -7,12 +7,6 @@ const PORT = 8000;
 const app = express();
 app.use(express.json());  // supaya bisa menerima req.body
 
-export const users = [
-  { id: 1, name: "budi" },
-  { id: 2, name: "siti" },
-  { id: 3, name: "joko" },
-];
-
 app.get("/api", (req, res) => {
   res.status(200).send("Welcome to My API");
 });
