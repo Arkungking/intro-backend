@@ -12,6 +12,7 @@ app.get("/api", (req, res) => {
 });
 
 app.use("/users", userRouter);
+app.use("/blogs", userRouter);
 
 app.use(errorMiddleware);
 
