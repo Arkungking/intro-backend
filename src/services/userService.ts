@@ -1,5 +1,6 @@
 import prisma from "../config/prisma";
 import { Prisma, User } from "../generated/prisma";
+import { hashPassword } from "../lib/bcrypt";
 import { PaginationQueryParams } from "../types/pagination";
 import { ApiError } from "../utils/api-error";
 
@@ -65,21 +66,10 @@ export const createUserService = async (body: User) => {
 
   // 3. kalo belom lanjut return
 
-  await prisma.$transaction(async (tx) => {
-    // proses 1
-    const newUser = await tx.user.create({
-      data: body,
-    });
+  const hashedPassword = await hashPassword(body.password)
 
-    // proses 2
-    await tx.address.create({
-      data: {
-        city: "jakarta barat",
-        postalCode: "11610",
-        street: "jl. raya",
-        userId: newUser.id,
-      },
-    });
+  await prisma.user.create({
+    data: { ...body, password: hashedPassword }
   });
 
   return { message: "create user success" };

@@ -1,6 +1,7 @@
 import express from "express";
 import { errorMiddleware } from "./middlewares/errorMiddleware";
 import userRouter from "./routes/userRouter";
+import authRouter from "./routes/authRouter";
 
 const PORT = 8000;
 
@@ -13,6 +14,7 @@ app.get("/api", (req, res) => {
 
 app.use("/users", userRouter);
 app.use("/blogs", userRouter);
+app.use("/auth", authRouter);
 
 app.use(errorMiddleware);
 
